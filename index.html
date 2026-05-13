@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimyasal Simülasyon (Gray-Scott)</title>
+    <meta name="description" content="Gray-Scott reaksiyon-difüzyon modeli web tabanlı simülasyonu.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="canvas-container">
+            <canvas id="simCanvas" width="200" height="200"></canvas>
+        </div>
+        
+        <div class="control-panel">
+            <h1>Reaksiyon & Difüzyon</h1>
+            <p class="subtitle">Gray-Scott Modeli</p>
+            
+            <div class="control-group">
+                <label for="feedRate">
+                    Besleme Oranı (F): <span id="feedValue">0.0367</span>
+                </label>
+                <input type="range" id="feedRate" min="0.01" max="0.1" step="0.0001" value="0.0367">
+            </div>
+            
+            <div class="control-group">
+                <label for="killRate">
+                    Öldürme Oranı (k): <span id="killValue">0.0649</span>
+                </label>
+                <input type="range" id="killRate" min="0.01" max="0.1" step="0.0001" value="0.0649">
+            </div>
+
+            <div class="control-group actions">
+                <button id="resetBtn" class="btn secondary-btn">Sıfırla</button>
+                <button id="csvBtn" class="btn primary-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    CSV Olarak İndir
+                </button>
+            </div>
+            
+            <div class="info-box">
+                <p>Veri, her 100 iterasyonda bir diziye (array) kaydedilmektedir.</p>
+                <p>Kaydedilen veri satırı: <span id="dataCount">0</span></p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
